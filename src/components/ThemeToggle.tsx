@@ -3,22 +3,29 @@ import { createThemeController, type Theme } from '../lib/theme'
 
 export default function ThemeToggle() {
   const [controller] = useState(() => createThemeController())
-  const [theme, setTheme] = useState<Theme>(() => controller.getResolved())
+  const [theme, setTheme] = useState<Theme | null>(null)
 
-  useEffect(() => controller.subscribe(setTheme), [controller])
+  useEffect(() => {
+    setTheme(controller.getResolved())
+    return controller.subscribe(setTheme)
+  }, [controller])
 
-  const next: Theme = theme === 'dark' ? 'light' : 'dark'
-  const label = `Switch to ${next} mode`
+  const label = labelFor(theme)
 
   return (
     <button
       type="button"
       aria-label={label}
       title={label}
-      onClick={() => controller.setChoice(next)}
+      onClick={() => controller.setChoice(oppositeOf(controller.getResolved()))}
       className="theme-toggle"
     >
-      {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+      <span className="theme-toggle-moon">
+        <MoonIcon />
+      </span>
+      <span className="theme-toggle-sun">
+        <SunIcon />
+      </span>
       <style>{`
         .theme-toggle {
           display: inline-flex;
@@ -34,6 +41,13 @@ export default function ThemeToggle() {
         .theme-toggle:hover {
           color: var(--color-accent);
         }
+        .theme-toggle span {
+          display: inline-flex;
+        }
+        [data-theme='dark'] .theme-toggle-moon,
+        :root:not([data-theme='dark']) .theme-toggle-sun {
+          display: none;
+        }
         .theme-toggle svg {
           width: 1.5rem;
           height: 1.5rem;
@@ -41,6 +55,15 @@ export default function ThemeToggle() {
       `}</style>
     </button>
   )
+}
+
+function labelFor(theme: Theme | null): string {
+  if (theme === null) return 'Switch colour theme'
+  return `Switch to ${oppositeOf(theme)} mode`
+}
+
+function oppositeOf(theme: Theme): Theme {
+  return theme === 'dark' ? 'light' : 'dark'
 }
 
 function SunIcon() {
