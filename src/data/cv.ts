@@ -39,6 +39,7 @@ export type Project = {
   description: string
   tech: string[]
   links: ProjectLink[]
+  nameStyle?: 'sunset'
 }
 
 export const profile = {
@@ -111,6 +112,23 @@ export const educationNote =
   'I like learning across fields. Before settling on web development, I also took standalone university courses in Generative Programming (Blekinge Tekniska Högskola), Argumentation Analysis (Stockholms universitet), and Basic Finance (Göteborgs universitet) — exploring different ways of thinking before choosing a path.'
 
 export const projects: Project[] = [
+  {
+    name: 'Mission Creep',
+    tagline:
+      'Turn plans, chores and inside jokes into open-world game missions on a real map.',
+    description:
+      'One Canvas 2D renderer draws the live preview, the PNG export and each invite link\'s preview picture from the same pure, tested layout, on OpenStreetMap data styled with MapLibre. A Cloudflare Worker stores invites in D1, writes per-invite Open Graph tags with HTMLRewriter and answers broken links with real 404s. Every pull request gets its own preview with its own database; the design was worked out over 20+ rounds on a design canvas.',
+    tech: [
+      'TypeScript',
+      'React 19',
+      'Canvas',
+      'MapLibre',
+      'Cloudflare Workers',
+      'D1'
+    ],
+    links: [{ label: 'Live', href: 'https://mission-creep.tiberiusgh.com' }],
+    nameStyle: 'sunset'
+  },
   {
     name: 'Screams',
     tagline:
