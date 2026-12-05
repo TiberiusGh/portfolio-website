@@ -32,6 +32,10 @@ const TECH_COLORS: Record<string, string> = {
   MQTT: '#660066',
   InfluxDB: '#22ADF6',
   Grafana: '#F46800',
+  Canvas: '#e44d26',
+  MapLibre: '#295daa',
+  'Cloudflare Workers': '#f38020',
+  D1: '#c25b0b',
 }
 
 const colorFor = (name: string) => TECH_COLORS[name] ?? '#888888'
@@ -58,7 +62,10 @@ const colorFor = (name: string) => TECH_COLORS[name] ?? '#888888'
               </a>
             )}
             <a
-              class="project-name"
+              class:list={[
+                'project-name',
+                { 'project-name-sunset': project.nameStyle === 'sunset' }
+              ]}
               href={primary.href}
               target="_blank"
               rel="noreferrer noopener"
@@ -130,6 +137,17 @@ const colorFor = (name: string) => TECH_COLORS[name] ?? '#888888'
   .project-name:hover {
     color: var(--color-accent);
     text-decoration: none;
+  }
+
+  .project-name-sunset {
+    width: fit-content;
+  }
+
+  .project-name-sunset:hover {
+    color: transparent;
+    background-image: linear-gradient(90deg, #3747c4, #8e4fc8, #e0479a, #ed9187, #d47f24);
+    -webkit-background-clip: text;
+    background-clip: text;
   }
 
   .project-desc {
