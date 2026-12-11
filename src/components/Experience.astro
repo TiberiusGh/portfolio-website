@@ -1,5 +1,5 @@
 ---
-import { experience } from '../data/cv'
+import { experience, profile } from '../data/cv'
 ---
 
 <section id="experience" class="section-measure">
@@ -26,6 +26,9 @@ import { experience } from '../data/cv'
       ))
     }
   </ol>
+  <p class="full-history">
+    <a href={profile.linkedin} target="_blank" rel="noreferrer noopener">Full work history on LinkedIn</a>
+  </p>
 </section>
 
 <style>
@@ -56,5 +59,9 @@ import { experience } from '../data/cv'
   .entry-prev {
     margin: 0;
     font-size: 0.92rem;
+  }
+
+  .full-history {
+    margin: 2rem 0 0;
   }
 </style>

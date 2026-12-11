@@ -11,11 +11,6 @@ export type ExperienceEntry = {
   }
 }
 
-export type SkillCategory = {
-  label: string
-  items: string[]
-}
-
 export type EducationEntry = {
   institution: string
   program: string
@@ -59,7 +54,16 @@ export const experience: ExperienceEntry[] = [
     end: 'Jan 2026',
     location: 'Kalmar, Sweden',
     description:
-      'Alongside my studies, I helped with feature development and maintaining a React Native app that allows users to control and optimize their solar panels, batteries, and EV chargers in real time. It was a great challenge where I got to work with BLE communication for physical devices and integrate everything with a GraphQL API.'
+      'Feature work on a React Native app that controls solar panels, batteries and EV chargers.'
+  },
+  {
+    role: 'Teaching Assistant',
+    company: 'Linnéuniversitetet',
+    start: 'Jan 2025',
+    end: 'Apr 2025',
+    location: 'Kalmar, Sweden',
+    description:
+      'Supported other web programming students in their learning, during my second year of the program.'
   },
   {
     role: 'Registered Nurse',
@@ -68,30 +72,11 @@ export const experience: ExperienceEntry[] = [
     end: 'Present',
     location: 'Kalmar, Sweden',
     description:
-      'Emergency care of pediatric patients in need of psychiatric care., with close collaboration with social services, schools and other stakeholders around the patient',
+      'Emergency psychiatric care for children and adolescents, working closely with social services and schools.',
     previousRole: {
       title: 'Skötare (nursing assistant)',
       period: 'Dec 2019 – June 2021'
     }
-  }
-]
-
-export const skills: SkillCategory[] = [
-  {
-    label: 'Languages',
-    items: ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'Python']
-  },
-  {
-    label: 'Frameworks & libraries',
-    items: ['React', 'Web Components', 'Node.js', 'Astro']
-  },
-  {
-    label: 'Tools & infra',
-    items: ['Git', 'Docker', 'Firebase', 'npm', 'GitHub Actions']
-  },
-  {
-    label: 'Currently learning',
-    items: ['React', 'TypeScript', 'Astro']
   }
 ]
 
@@ -126,13 +111,28 @@ export const projects: Project[] = [
       'Cloudflare Workers',
       'D1'
     ],
-    links: [{ label: 'Live', href: 'https://mission-creep.tiberiusgh.com' }],
+    links: [
+      { label: 'Live', href: 'https://mission-creep.tiberiusgh.com' },
+      { label: 'GitHub', href: 'https://github.com/TiberiusGh/mission-creep' }
+    ],
     nameStyle: 'sunset'
+  },
+  {
+    name: 'Tiny Kalmar',
+    tagline:
+      'Walk around a tiny-planet version of Kalmar and Öland in your browser, with friends.',
+    description:
+      "A multiplayer three.js game with quests, townsfolk, boats, a ferry and seasons that follow the calendar. Toon rendering with three-band shading, screen-space outlines and a tilt-shift intro camera; the town and Öland are generated in code on OpenStreetMap coastlines and streets, with gravity pointing to the planet's centre and three-mesh-bvh collisions. A small WebSocket relay with a compact binary protocol lets up to 15 players per room walk, sit, row and emote together. Built in about two and a half weeks as an experiment with several Claude Code agents working in parallel from a shared brief, kept in check by the test suite.",
+    tech: ['TypeScript', 'three.js', 'WebSockets', 'Vite', 'Docker'],
+    links: [
+      { label: 'Live', href: 'https://kalmar.tiberiusgh.com' },
+      { label: 'GitHub', href: 'https://github.com/TiberiusGh/tiny-kalmar' }
+    ]
   },
   {
     name: 'Screams',
     tagline:
-      'Live room loudness from an newbon through ESP32 — no raw audio stored.',
+      'Live room loudness from a newborn through ESP32 — no raw audio stored.',
     description:
       'An ESP32-H2 samples a microphone at ~2 kHz and reduces it to one RMS value per second before publishing over MQTT — so the database holds a loudness curve, not reconstructible audio. Telegraf, InfluxDB 3 and Grafana run in Docker on a homeserver; Caddy fronts the dashboard with Cloudflare Access gating owner-only paths for an MQTT-over-WebSocket buzz button.',
     tech: ['C', 'ESP32', 'MQTT', 'InfluxDB', 'Grafana', 'Docker'],
